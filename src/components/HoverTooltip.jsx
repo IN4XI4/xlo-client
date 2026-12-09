@@ -7,13 +7,19 @@ const EDGE = 8;
 
 // Fixed-position tooltip: escapes scroll containers and stays above the navbar.
 // Opens above the trigger, or below it when there is no room under the navbar.
-export function HoverTooltip({ content, children, className = '', maxWidthClassName = 'max-w-xs' }) {
+// followCursor: centers horizontally on the cursor instead of the trigger (for wide triggers).
+export function HoverTooltip({ content, children, className = '', maxWidthClassName = 'max-w-xs', followCursor = false }) {
   const triggerRef = useRef(null);
   const tooltipRef = useRef(null);
   const [anchor, setAnchor] = useState(null);
   const [coords, setCoords] = useState(null);
 
-  const show = () => setAnchor(triggerRef.current.getBoundingClientRect());
+  const anchorAt = (event) => {
+    const rect = triggerRef.current.getBoundingClientRect();
+    return followCursor ? { top: rect.top, bottom: rect.bottom, left: event.clientX, width: 0 } : rect;
+  };
+  const show = (event) => setAnchor(anchorAt(event));
+  const follow = followCursor ? (event) => setAnchor(anchorAt(event)) : undefined;
   const hide = () => {
     setAnchor(null);
     setCoords(null);
@@ -36,7 +42,7 @@ export function HoverTooltip({ content, children, className = '', maxWidthClassN
   }, [anchor]);
 
   return (
-    <div ref={triggerRef} onMouseEnter={show} onMouseLeave={hide} className={className}>
+    <div ref={triggerRef} onMouseEnter={show} onMouseMove={follow} onMouseLeave={hide} className={className}>
       {children}
       {anchor && (
         <div
