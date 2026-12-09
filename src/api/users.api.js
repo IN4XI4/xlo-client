@@ -22,6 +22,7 @@ export const getUserBadgeInfo = () => usersApi.get(`users/user-badge-information
 export const getProfileStats = () => usersApi.get(`users/profile-stats/`, { headers: getAuthHeaders() })
 export const getUserActivity = (userId) => usersApi.get(`users/${userId}/activity/`, { headers: getAuthHeaders() })
 export const getUserCategories = (userId) => usersApi.get(`users/${userId}/categories/`, { headers: getAuthHeaders() })
+export const getUserRanking = (userId) => usersApi.get(`users/${userId}/ranking/`, { headers: getAuthHeaders() })
 export const registerUser = (data) => usersApi.post('users/', data)
 export const googleLogin = (idToken) => usersApi.post('users/google_login/', { id_token: idToken })
 export const updateUserBadges = () => usersApi.post(`user-badges/update-badges/`, null, { headers: getAuthHeaders() })

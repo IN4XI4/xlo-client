@@ -5,8 +5,10 @@ import { ImArrowUpLeft2 } from "react-icons/im";
 import { FaCog, FaRegCircle, FaDotCircle, FaUser } from 'react-icons/fa'
 
 import { getCountries, getUserExperience, getUserGenders, getUserProfileColors, updateUser } from '../../api/users.api';
+import { useUser } from '../../context/UserContext';
 
 export function EditProfile({ profileInfo }) {
+  const { user } = useUser();
   const [profileColors, setProfileColors] = useState([]);
   const [selectedProfileColor, setSelectedProfileColor] = useState(null);
   const [biography, setBiography] = useState('');
@@ -271,7 +273,7 @@ export function EditProfile({ profileInfo }) {
       <div className='md:pe-2'>
         <div className='bg-white rounded px-3 py-4 border border-gray-100 mb-3'>
           <div className='flex'>
-            <Link to="/" className='pe-1 md:pe-2 border-e-2'>
+            <Link to={user ? `/profile/${user.id}` : '/'} className='pe-1 md:pe-2 border-e-2'>
               <button className="p-2 md:p-2 bg-gray-200 rounded-full border">
                 <ImArrowUpLeft2 className='text-[#6B7280]' />
               </button>
