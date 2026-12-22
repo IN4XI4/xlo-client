@@ -1,9 +1,10 @@
 import React from 'react'
 import { SelectTypeForm } from './SelectTypeForm';
+import { isFileTooLarge } from '../../../utils/fileSize';
 
 
 export function IllustrationForm({ cardIndex, blockIndex, register, errors, globalMentor, globalSoftskill, showTypeSelector,
-  value, onSelect, imagePreviews, setImagePreviews, setValue
+  value, onSelect, imagePreviews, setImagePreviews, setValue, getValues
 }) {
   const color = globalSoftskill?.color || "#3DB1FF";
   const name = `cards.${cardIndex}.blocks.${blockIndex}.content`;
@@ -17,11 +18,19 @@ export function IllustrationForm({ cardIndex, blockIndex, register, errors, glob
   };
 
   const handleAddImage = () => {
-    const fileInput = document.querySelector(`input[name='cards.${cardIndex}.blocks.${blockIndex}.image']`);
+    const fieldPath = `cards.${cardIndex}.blocks.${blockIndex}.image`;
+    const fileInput = document.querySelector(`input[name='${fieldPath}']`);
     if (fileInput) {
       fileInput.click();
       fileInput.addEventListener('change', (event) => {
         const file = event.target.files[0];
+        if (file && isFileTooLarge(file)) {
+          const previousValue = getValues(fieldPath);
+          event.target.value = '';
+          // react-hook-form's onChange runs after this listener and overwrites the field
+          setTimeout(() => setValue(fieldPath, previousValue));
+          return;
+        }
         if (file) {
           const reader = new FileReader();
           reader.onloadend = () => {

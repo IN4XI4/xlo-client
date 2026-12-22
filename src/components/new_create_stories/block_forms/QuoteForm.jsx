@@ -2,10 +2,11 @@ import React from 'react'
 import { FileInput } from 'flowbite-react';
 
 import { SelectTypeForm } from './SelectTypeForm'
+import { isFileTooLarge } from '../../../utils/fileSize';
 import { BiSolidQuoteAltLeft, BiSolidQuoteAltRight } from 'react-icons/bi';
 
 export function QuoteForm({ cardIndex, blockIndex, register, errors, globalMentor, globalSoftskill, showTypeSelector,
-  value, onSelect, imagePreviews, setImagePreviews, setValue
+  value, onSelect, imagePreviews, setImagePreviews, setValue, getValues
 }) {
   const color = globalSoftskill?.color || "#3DB1FF";
 
@@ -18,11 +19,19 @@ export function QuoteForm({ cardIndex, blockIndex, register, errors, globalMento
   };
 
   const handleAddImage = () => {
-    const fileInput = document.querySelector(`input[name='cards.${cardIndex}.blocks.${blockIndex}.image_2']`);
+    const fieldPath = `cards.${cardIndex}.blocks.${blockIndex}.image_2`;
+    const fileInput = document.querySelector(`input[name='${fieldPath}']`);
     if (fileInput) {
       fileInput.click();
       fileInput.addEventListener('change', (event) => {
         const file = event.target.files[0];
+        if (file && isFileTooLarge(file)) {
+          const previousValue = getValues(fieldPath);
+          event.target.value = '';
+          // react-hook-form's onChange runs after this listener and overwrites the field
+          setTimeout(() => setValue(fieldPath, previousValue));
+          return;
+        }
         if (file) {
           const reader = new FileReader();
           reader.onloadend = () => {

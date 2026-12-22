@@ -5,6 +5,7 @@ import { MagicWand } from '../illustrations/icons/MagicWand';
 import { TbPhotoPlus, TbPhotoMinus, TbMusicMinus } from "react-icons/tb";
 
 import { FileInput } from 'flowbite-react';
+import { isFileTooLarge } from '../../utils/fileSize';
 
 export function BlockNavigationBar({ control, register, currentCardIndex, currentBlockIndex, getValues, setValue, imagePreviews,
   setImagePreviews, insertBlock, removeBlock, typeSelectorVisibility, setTypeSelectorVisibility, blockType,
@@ -26,11 +27,19 @@ export function BlockNavigationBar({ control, register, currentCardIndex, curren
 
   const handleAddImage = (main_image = true) => {
     const fieldSuffix = main_image ? 'image' : 'image_2';
-    const fileInput = document.querySelector(`input[name='cards.${currentCardIndex}.blocks.${currentBlockIndex}.${fieldSuffix}']`);
+    const fieldPath = `cards.${currentCardIndex}.blocks.${currentBlockIndex}.${fieldSuffix}`;
+    const fileInput = document.querySelector(`input[name='${fieldPath}']`);
     if (fileInput) {
       fileInput.click();
       fileInput.addEventListener('change', (event) => {
         const file = event.target.files[0];
+        if (file && isFileTooLarge(file)) {
+          const previousValue = getValues(fieldPath);
+          event.target.value = '';
+          // react-hook-form's onChange runs after this listener and overwrites the field
+          setTimeout(() => setValue(fieldPath, previousValue));
+          return;
+        }
         if (file) {
           const reader = new FileReader();
           reader.onloadend = () => {

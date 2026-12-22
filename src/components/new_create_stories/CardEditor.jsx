@@ -2,6 +2,7 @@ import React from 'react'
 import { FileInput, Tooltip } from 'flowbite-react';
 import { BsInfoCircleFill } from 'react-icons/bs'
 import { BlocksListEditor } from './BlocksListEditor';
+import { isFileTooLarge } from '../../utils/fileSize';
 
 
 export function CardEditor({ register, unregister, append, errors, setValue, imagePreviews, setImagePreviews, fields, currentCardIndex, control,
@@ -43,8 +44,8 @@ export function CardEditor({ register, unregister, append, errors, setValue, ima
             onChange={(e) => {
               const file = e.target.files[0];
               if (file) {
-                if (file.size > 1048576) {
-                  alert('Image size must not exceed 1 MB');
+                if (isFileTooLarge(file)) {
+                  e.target.value = '';
                   return;
                 }
                 setValue('image', file, { shouldDirty: true, shouldTouch: true });

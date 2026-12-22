@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { SelectTypeForm } from './SelectTypeForm';
 import { AudioPlayer } from '../../audio/AudioPlayer';
 import { AudioIcon } from '../../illustrations/icons/block_types/AudioIcon';
+import { isFileTooLarge } from '../../../utils/fileSize';
 
 
 export function AudioForm({ cardIndex, blockIndex, register, globalSoftskill, showTypeSelector,
@@ -23,7 +24,7 @@ export function AudioForm({ cardIndex, blockIndex, register, globalSoftskill, sh
   const handleFileChange = (event) => {
     const file = event.target.files[0];
     event.target.value = '';
-    if (!file) return;
+    if (!file || isFileTooLarge(file)) return;
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreviews(prev => ({
