@@ -1,6 +1,6 @@
 import MarkdownRenderer from '../MardownRenderer';
 import { QuestionMedia } from './QuestionMedia';
-import { QuestionAudio } from './QuestionAudio';
+import { AudioPlayer } from '../audio/AudioPlayer';
 import { ChoiceBlock } from './ChoiceBlock';
 
 export function QuestionBlock({ question, index, selectedChoiceIds, onChoiceChange }) {
@@ -19,7 +19,7 @@ export function QuestionBlock({ question, index, selectedChoiceIds, onChoiceChan
           </div>
           <QuestionMedia image={question.image} />
         </div>
-        <QuestionAudio audio={question.audio} />
+        <AudioPlayer src={question.audio} className="w-full sm:max-w-xs mx-auto mt-3 mb-1" />
         {isMultiple && (
           <div className="text-xs text-[#846EFF] mt-1">Select all that apply</div>
         )}

@@ -19,6 +19,7 @@ import { FaMinusCircle, FaPlusCircle } from 'react-icons/fa';
 import { BlockNavigationBar } from './BlockNavigationBar';
 import { ConfirmationModal } from '../modals/ConfirmationModal';
 import { MultipleChoiceForm } from './block_forms/MultipleChoiceForm';
+import { AudioForm } from './block_forms/AudioForm';
 
 
 const HELP_TEXTS = {
@@ -51,6 +52,7 @@ const BLOCK_TYPE_COMPONENTS = {
   12: ReflectionForm,   // REFLECTION
   13: IllustrationForm,   // REFLECTION
   14: MultipleChoiceForm,   // MULTICHOICE QUESTION
+  15: AudioForm,          // AUDIO
 };
 
 function BlockRow({ cardIndex, blockIndex, getValues, setValue, register, unregister, errors, globalMentor, globalSoftSkill,
@@ -158,11 +160,13 @@ export function BlocksListEditor({ fields, currentCardIndex, control, setValue, 
     const newImagePreviews = {};
 
     Object.keys(imagePreviews).forEach(key => {
-      const match = key.match(/^cards\.(\d+)\.blocks\.(\d+)\.image$/);
+      const match = key.match(/^cards\.(\d+)\.blocks\.(\d+)\.(image|image_2|audio)$/);
       if (match) {
-        const [_, cardIndex, blockIndex] = match.map(Number);
+        const cardIndex = Number(match[1]);
+        const blockIndex = Number(match[2]);
+        const suffix = match[3];
         if (cardIndex > cardIndexToRemove) {
-          const newKey = `cards.${cardIndex - 1}.blocks.${blockIndex}.image`;
+          const newKey = `cards.${cardIndex - 1}.blocks.${blockIndex}.${suffix}`;
           newImagePreviews[newKey] = imagePreviews[key];
         } else if (cardIndex < cardIndexToRemove) {
           newImagePreviews[key] = imagePreviews[key];
@@ -229,8 +233,9 @@ export function BlocksListEditor({ fields, currentCardIndex, control, setValue, 
             const currentBlockType = blocks?.[i]?.blockType || '';
 
             const isPrimaryActive = currentBlock.isPrimaryActive !== undefined ? currentBlock.isPrimaryActive : true;
-            const showMainImage = isPrimaryActive;
-            const showSecondImage = !isPrimaryActive;
+            const isAudio = Number(currentBlockType) === 15;
+            const showMainImage = !isAudio && isPrimaryActive;
+            const showSecondImage = !isAudio && !isPrimaryActive;
 
             return (
               <div key={f.id}>
@@ -268,6 +273,7 @@ export function BlocksListEditor({ fields, currentCardIndex, control, setValue, 
                   blockCount={blockFields.length}
                   showMainImage={showMainImage}
                   showSecondImage={showSecondImage}
+                  showAudio={isAudio}
                 />
               </div>
             );

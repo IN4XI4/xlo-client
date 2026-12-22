@@ -65,7 +65,10 @@ export const BLOCK_TYPES = {
   12: "REFLECTION",
   13: "ILLUSTRATION",
   14: "MULTICHOICE",
+  15: "AUDIO",
 };
+
+export const EMPTY_CONTENT = "&nbsp;";
 
 
 export const levelOrder = { BRONZE: 1, SILVER: 2, GOLD: 3, OBSIDIAN: 4, MIXELO: 5 };

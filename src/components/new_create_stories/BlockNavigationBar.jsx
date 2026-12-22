@@ -2,13 +2,13 @@ import React from 'react'
 import { useWatch } from 'react-hook-form';
 import { FaMinusCircle, FaPlusCircle } from 'react-icons/fa';
 import { MagicWand } from '../illustrations/icons/MagicWand';
-import { TbPhotoPlus, TbPhotoMinus } from "react-icons/tb";
+import { TbPhotoPlus, TbPhotoMinus, TbMusicMinus } from "react-icons/tb";
 
 import { FileInput } from 'flowbite-react';
 
 export function BlockNavigationBar({ control, register, currentCardIndex, currentBlockIndex, getValues, setValue, imagePreviews,
   setImagePreviews, insertBlock, removeBlock, typeSelectorVisibility, setTypeSelectorVisibility, blockType,
-  showMainImage = true, showSecondImage = false }) {
+  showMainImage = true, showSecondImage = false, showAudio = false }) {
 
   const blocks = useWatch({
     control,
@@ -62,18 +62,28 @@ export function BlockNavigationBar({ control, register, currentCardIndex, curren
     setValue(`cards.${cardIndex}.blocks.${blockIndex}.${fieldSuffix}`, null, { shouldDirty: true, shouldTouch: true });
   };
 
+  const handleDeleteAudio = () => {
+    const audioKey = `cards.${currentCardIndex}.blocks.${currentBlockIndex}.audio`;
+    const updatedImagePreviews = { ...imagePreviews };
+    delete updatedImagePreviews[audioKey];
+    setImagePreviews(updatedImagePreviews);
+    setValue(audioKey, null, { shouldDirty: true, shouldTouch: true });
+  };
+
   function updateImagePreviewsForBlocks(imagePreviews, cardIndex, blockIndexToRemove) {
     const newImagePreviews = {};
 
     Object.keys(imagePreviews).forEach(key => {
-      const match = key.match(/^cards\.(\d+)\.blocks\.(\d+)\.image$/);
+      const match = key.match(/^cards\.(\d+)\.blocks\.(\d+)\.(image|image_2|audio)$/);
 
       if (match) {
-        const [_, matchedCardIndex, blockIndex] = match.map(Number);
+        const matchedCardIndex = Number(match[1]);
+        const blockIndex = Number(match[2]);
+        const suffix = match[3];
 
         if (matchedCardIndex === cardIndex) {
           if (blockIndex > blockIndexToRemove) {
-            const newKey = `cards.${cardIndex}.blocks.${blockIndex - 1}.image`;
+            const newKey = `cards.${cardIndex}.blocks.${blockIndex - 1}.${suffix}`;
             newImagePreviews[newKey] = imagePreviews[key];
           } else if (blockIndex < blockIndexToRemove) {
             newImagePreviews[key] = imagePreviews[key];
@@ -92,7 +102,7 @@ export function BlockNavigationBar({ control, register, currentCardIndex, curren
   function updateImagePreviewsForInsert(imagePreviews, cardIndex, insertAt) {
     const newImagePreviews = {};
     Object.keys(imagePreviews).forEach((key) => {
-      const match = key.match(/^cards\.(\d+)\.blocks\.(\d+)\.(image|image_2)$/);
+      const match = key.match(/^cards\.(\d+)\.blocks\.(\d+)\.(image|image_2|audio)$/);
       if (!match) {
         newImagePreviews[key] = imagePreviews[key];
         return;
@@ -175,6 +185,12 @@ export function BlockNavigationBar({ control, register, currentCardIndex, curren
               <TbPhotoMinus />
             </button>
           </div>
+        )}
+        {showAudio && imagePreviews[`cards.${currentCardIndex}.blocks.${currentBlockIndex}.audio`] && (
+          <button type="button" onClick={handleDeleteAudio} title="Remove audio"
+            className="bg-[#FD4E3F] p-2 rounded-full text-white flex items-center me-2">
+            <TbMusicMinus />
+          </button>
         )}
         {blockType !== '' && (
           <button type="button" onClick={() => toggleTypeSelector(currentCardIndex, currentBlockIndex)}

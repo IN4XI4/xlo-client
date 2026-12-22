@@ -9,6 +9,7 @@ import { CardEditor } from './CardEditor';
 import { ConfirmationModal } from '../modals/ConfirmationModal';
 import { deleteStory } from '../../api/blog.api';
 import { CardsNavBar } from './CardsNavBar';
+import { EMPTY_CONTENT } from '../../globals';
 
 
 export function NewStoryForm({
@@ -35,6 +36,12 @@ export function NewStoryForm({
       const firstCard = initialData.cards?.[0] || {};
       return {
         ...initialData,
+        cards: initialData.cards?.map(card => ({
+          ...card,
+          blocks: card.blocks.map(block => (
+            block.content === EMPTY_CONTENT ? { ...block, content: '' } : block
+          )),
+        })),
         globalSoftSkill: firstCard.selectedSoftSkill ?? '',
         globalMentor: firstCard.selectedMentor ?? '',
       };
@@ -65,6 +72,7 @@ export function NewStoryForm({
           content_2: '',
           image: null,
           image_2: null,
+          audio: null,
           quoted_by: '',
           block_color: '',
           options: null,
@@ -104,6 +112,12 @@ export function NewStoryForm({
             setImagePreviews(prev => ({
               ...prev,
               [`cards.${cardIndex}.blocks.${blockIndex}.image_2`]: block.image_2
+            }));
+          }
+          if (block.audio) {
+            setImagePreviews(prev => ({
+              ...prev,
+              [`cards.${cardIndex}.blocks.${blockIndex}.audio`]: block.audio
             }));
           }
         });
