@@ -16,6 +16,7 @@ import { ReflectionBlock } from '../blocks/ReflectionBlock';
 import { QuestionBlock } from '../blocks/QuestionBlock';
 import { IllustrationBlock } from '../blocks/IllustrationBlock';
 import { MultiChoiceQuestionBlock } from '../blocks/MultiChoiceQuestionBlock';
+import { AudioBlock } from '../blocks/AudioBlock';
 
 function getBlockComponent(block, card, handleLikeClick, isAuthenticated, onRecallUpdate, ownerAvatar) {
   const commonProps = {
@@ -57,6 +58,8 @@ function getBlockComponent(block, card, handleLikeClick, isAuthenticated, onReca
       return <HighlightBlock {...commonProps} color={card.soft_skill_color} />;
     case 'illustration':
       return <IllustrationBlock {...commonProps} color={card.soft_skill_color}/>;
+    case 'audio':
+      return <AudioBlock {...commonProps} audio={block.audio} color={card.soft_skill_color}/>;
     case 'testimonial':
       return <TestimonialBlock {...commonProps} blockColor={block.block_color_string} />;
     case 'wonder':

@@ -14,6 +14,7 @@ import { TestimonialIcon } from '../../illustrations/icons/block_types/Testimoni
 import { WonderIcon } from '../../illustrations/icons/block_types/WonderIcon'
 import { IllustrationIcon } from '../../illustrations/icons/block_types/IllustrationIcon'
 import { MultipleChoiceIcon } from '../../illustrations/icons/block_types/MultipleChoiceIcon'
+import { AudioIcon } from '../../illustrations/icons/block_types/AudioIcon'
 
 
 const OPTIONS = [
@@ -24,6 +25,7 @@ const OPTIONS = [
   { value: 5, key: 'HIGHLIGHT', Icon: HighlightIcon, label: 'Highlight', info: 'HIGHLIGHT: Used to highlight important aspects of the generated content.' },
   { value: 6, key: 'QUOTE', Icon: QuoteIcon, label: 'Quote', info: 'QUOTE: Used to introduce a motivational or captivating passage in the story.' },
   { value: 13, key: 'ILLUSTRATION', Icon: IllustrationIcon, label: 'Illustration', info: 'PICTURE: Used in illustrated situations requiring visual information and a caption.' },
+  { value: 15, key: 'AUDIO', Icon: AudioIcon, label: 'Audio', info: 'AUDIO: Used to add an audio clip with optional text.' },
   { value: 7, key: 'FLASHCARD', Icon: FlashcardIcon, label: 'Flashcard', info: 'FLASHCARD: Used as a helpful study resource, providing a fresh perspective on knowledge.' },
   { value: 8, key: 'FACT', Icon: FactIcon, label: 'Fact', info: 'FACT: Used to support the story providing informations like fact, myth or opinion.' },
   { value: 10, key: 'QUESTION', Icon: QuestionIcon, label: 'Question', info: 'QUESTION: Used for interactive learning, enabling to prompt with question.' },

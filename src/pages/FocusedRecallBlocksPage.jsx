@@ -19,6 +19,7 @@ import { ReflectionBlock } from '../components/blocks/ReflectionBlock';
 import { QuestionBlock } from '../components/blocks/QuestionBlock';
 import { IllustrationBlock } from '../components/blocks/IllustrationBlock';
 import { MultiChoiceQuestionBlock } from '../components/blocks/MultiChoiceQuestionBlock';
+import { AudioBlock } from '../components/blocks/AudioBlock';
 
 
 export function FocusedRecallBlocksPage() {
@@ -315,6 +316,16 @@ export function FocusedRecallBlocksPage() {
               <IllustrationBlock
                 content={currentBlock.content}
                 image={currentBlock.image}
+                color={currentBlock.soft_skill_color}
+                user_has_liked={currentBlock.user_has_liked}
+                user_has_recalled={currentBlock.user_has_recalled}
+                onLikeClick={() => handleLikeClick(currentBlock.id, currentBlock.user_has_liked)}
+                isRecall={true}
+              />
+            ) : currentBlock.block_type_name === "AUDIO" ? (
+              <AudioBlock
+                content={currentBlock.content}
+                audio={currentBlock.audio}
                 color={currentBlock.soft_skill_color}
                 user_has_liked={currentBlock.user_has_liked}
                 user_has_recalled={currentBlock.user_has_recalled}
