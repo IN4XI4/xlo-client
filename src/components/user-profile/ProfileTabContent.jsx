@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { OverviewTab } from './overview/OverviewTab';
+import { StoriesTab } from './stories/StoriesTab';
 
 // Each tab mounts on its first visit and then stays mounted (hidden when inactive),
 // so switching tabs doesn't refetch or re-render its content.
@@ -17,6 +18,7 @@ export function ProfileTabContent({ activeTab, userId, isAuthenticated, isOwner 
   return (
     <div role="tabpanel" data-tab={activeTab} className="pt-5">
       {panel('overview', <OverviewTab userId={userId} isAuthenticated={isAuthenticated} isOwner={isOwner} />)}
+      {panel('stories', <StoriesTab userId={userId} isOwner={isOwner} isActive={activeTab === 'stories'} />)}
     </div>
   );
 }

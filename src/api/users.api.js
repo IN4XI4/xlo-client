@@ -23,6 +23,10 @@ export const getProfileStats = () => usersApi.get(`users/profile-stats/`, { head
 export const getUserActivity = (userId) => usersApi.get(`users/${userId}/activity/`, { headers: getAuthHeaders() })
 export const getUserCategories = (userId) => usersApi.get(`users/${userId}/categories/`, { headers: getAuthHeaders() })
 export const getUserRanking = (userId) => usersApi.get(`users/${userId}/ranking/`, { headers: getAuthHeaders() })
+export const getUserStories = (userId, { ordering = '-created_time', page = 1, pageSize = 10 } = {}, signal) => {
+    const params = new URLSearchParams({ ordering, page, page_size: pageSize });
+    return usersApi.get(`users/${userId}/stories/?${params}`, { headers: getAuthHeaders(), signal });
+};
 export const registerUser = (data) => usersApi.post('users/', data)
 export const googleLogin = (idToken) => usersApi.post('users/google_login/', { id_token: idToken })
 export const updateUserBadges = () => usersApi.post(`user-badges/update-badges/`, null, { headers: getAuthHeaders() })
